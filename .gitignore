@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+verification/count
+*.aux
+*.log
+*.out
+.DS_Store

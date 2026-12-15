@@ -1,0 +1,283 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.87in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,lmodern,hyperref}
+\definecolor{ink}{HTML}{152E42}\definecolor{sea}{HTML}{006963}
+\hypersetup{pdftitle={Powerful Neighbours: Erdos problems 366, 364 and 137},pdfauthor={Timothy DeLise},colorlinks=true,urlcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\pagestyle{myheadings}\markboth{}{\textsf{\small POWERFUL NEIGHBOURS\qquad /\qquad VERSION 3\quad 15 DEC 2026}}
+\newcommand{\head}[1]{{\Large\sffamily\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\Q}{\mathbb Q}\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\setlength{\emergencystretch}{2em}\begin{document}\color{ink}\raggedbottom
+\newcommand{\vv}{\operatorname{ord}}
+\newcommand{\lam}{\lambda}
+\newcommand{\slot}{\mathcal D}
+\newcommand{\cost}{\mathcal B}
+\newcommand{\half}{\tfrac12}
+\newcommand{\sm}{\smallskip}
+\newcommand{\OAI}{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex}
+\head{Powerful Neighbours}
+{\large\sffamily Conditional results on Erd\H{o}s problems 366, 364 and 137\par}
+{\sffamily\color{sea}Timothy DeLise\quad /\quad Research draft for review\quad /\quad 15 December 2026}
+
+\sub{1\quad The question and the conditional results}
+A positive integer is $r$-full if each of its prime divisors occurs to exponent at least $r$. We call 2-full integers \emph{powerful} and 3-full integers \emph{cube-full}. Put $X$ for a cube-full integer and $B_1$ for a powerful neighbour, so $|X-B_1|=1$.
+
+\textbf{Proposed bound.} Subject to the analytic hypotheses below, in either orientation
+\[
+             \boxed{\quad X<2^{98.65}<10^{31}.\quad}
+\]
+Jain [J] reports a search through $10^{31}$. Combining these inputs leaves only
+\[
+  (X,B_1)=(8,9),\quad (12167,12168).
+\]
+Both examples have the cube-full term first. Thus the proposed answer to problem 366, which asks for the opposite order, is negative.
+
+\textbf{Consequence for triples.} If $m(m-1)(m+1)$ is powerful for $m\ge2$, then $(m^2-1,m^2)$ is a powerful integer followed by a cube-full integer. Section 7 proves this elementary implication. Consequently the forward exclusion alone would settle problem 364 and the length-three case of problem 137. Longer products are outside the claim.
+
+\sub{Where the argument depends on external work}
+We use the spectral comparison and evaluations of [O] and the map P estimates of [H]. Sections 3--6 retain joint information at 2 and 3 before bounding the total loss. With the P2 parameters, the proposed losses in units of $\log p$ are
+\[
+\begin{array}{c|cc}
+ &\text{Isolated bound in [H]}&\text{Joint bound}\\\hline
+p=2&24\lambda\approx8.448&2.23\\
+p=3&24\lambda\approx8.448&6.678
+\end{array}
+\]
+Lean checks the derivation in an abstract model. The correspondence of the model to the concrete constructions in [O] and [H] and the finite search in [J] remain external obligations. Section 8 details the scope. This draft has not been independently refereed.
+\newpage
+\head{From local gains to a height bound}
+\sub{2\quad Data for map P}
+Assume $X>2^{98}$. In the notation of [H, Sections 8--9] take $A=X$, $C=X-B_1=\pm1$ and $g=1$. The signed parameter $y=X/C$ satisfies
+\[
+ |y|=X,\qquad |y-1|=B_1,\qquad v_p(y)=v_p(X).
+\]
+There are no finite poles or common prime divisors. Take all 24 roots $U$ of
+\[
+ F(U)=(T-1)(T-9)^3+64yT^3=0,\qquad T=U^6.
+\]
+Use a common finite Galois field containing the roots and a primitive cube root $\zeta$. Put $\rho=\zeta-\zeta^2$. For each root use the constant mark
+\[
+ P_U=[1-U:\zeta-\zeta^2U].
+\]
+Rationality would force $|U|=1$ by conjugation [H, Section 3], whereas on $|T|=1$ the equation gives $64X\le 2000$. Thus the unrestricted weight comparison of [O, Theorem 3.3] applies separately to every mark.
+
+Use the metric of [H, Section 3]. For the short and long lines the heights are $S_0=\tfrac12\log(2/\sqrt3)$ and $S_1=S_0+\tfrac12\log3$, both positive. Hence the height cap in [O] does not alter either charge. In row P2 set
+\[
+ L=4.64,\quad a=1.38,\quad b=3.35,\quad
+ R=1-1/L+1/a-1/b,\quad \lambda=(1/a-1/b)/R.
+\]
+The order $o(z)$ is one on $[1,L)$, raised to two on $[a,b)$, and zero off the support. Thus $R=\int o(z)\,dz/z^2$. With $w_0=.423,w_1=.278$, let
+\[
+ g_j=\frac{1}{R}\left(\int_1^L I_{o(z)}(w_j z)\frac{dz}{z^2}-S_j w_j\right),
+\quad I_1(x)=\min(x/2,1-x/2),\quad I_2(x)=\min(x,2/3,2-x).
+\]
+These are the isolated unit gains of [H, Sections 8.3 and 9.2]. The verifier checks
+\[
+ 3(g_0+g_1)>s=1.17183,\quad g_0<.274,\quad g_1<.118,\quad \Phi<-.3289.
+\]
+At $p\ge5$ use [H, Sections 8.2 and 9.3]. A prime of $X$ has order $m\ge3$, so the six simple points allow unit data scaled by $m$, and the other centers above zero have index three. A prime of $B_1$ has order at least two, covering the index-two centers. The required gain $s\vv_p X$ has no deficit at these primes.
+
+\newpage
+\head{Accounting for contact and content}
+\sub{2.1\quad The joint comparison}
+For $v\mid p$, let $n_v$ be the local degree divided by the global degree. For each mark write $D_v^0$ for the integrated joint pivot sum of [O, Section 2.1] in logarithmic units. For weight $w\log p$, target height $S$ and row content $\delta_v(U)$ in units of $\log p$, put
+\[
+ H_v(U)=\delta_v(U)+\frac{D_v^0}{R\log p}-\frac{Sw}{R}.
+\]
+The content is the minimum valuation of the original two entries with $v(p)=1$. We use $H_v$ before the scalar contact subtraction. In [O] the actual gain before the target charge is $D_v^0-C_p^0(o)/2$. Move the latter subtraction to the right, with the positive reflection bound, exactly as in [H, Section 8.3]. These terms depend on the original order data and marks, unchanged here.
+
+The polynomial $F$ is monic, so its integer content is one. Inserting the height identity [H, (8.2)] in the sum over marks gives the comparison underlying [H, (8.5)]
+\[
+ \sum_{p,v\mid p}n_v\log p\sum_U H_v(U)
+ \le \mathfrak m(F)+6\log3+
+ \frac12\sum_U\log(1+\min(|T|,|T|^{-1})^{1/3})+24\Phi .
+\]
+Here $\mathfrak m$ is logarithmic Mahler measure. This step precedes replacing $D_v^0$ by isolated estimates. Sections 3--6 improve only its lower bound, leaving the full scalar correction in $\Phi$ and the row content in $H_v$ exactly once.
+
+\sub{2.2\quad Starting at $2^{98}$}
+The unit circle bound gives $\mathfrak m(F)\le\log(64X+2000)$. Put $r=2000/(64X)$. The equation gives $|T|^3\le r$ for $|T|\le1$ and $|T|^{-1}\le r$ otherwise. Since $2000\cdot1250^9<64\cdot2^{98}$, the sum with its prefactor is at most $12r^{1/9}<12/1250$. Thus the combined error above $\log(64X)$ is at most $12/1250+r<.010$. This adapts [H, Section 9.1] to the lower starting threshold.
+
+If $\sum_U H_v(U)\ge s\vv_p X-b_p$ at every place, then $\sum_{v\mid p}n_v=1$ and $\sum_p\vv_p X\log p=\log X$ give, with $b_p=0$ for $p\ge5$,
+\[
+ (s-1)\log X\le \log64+.010+24(\tfrac14\log3+\Phi)
+                  +b_2\log2+b_3\log3.                      \tag{1}
+\]
+\newpage
+\head{Two evaluations of the same input}
+\sub{3\quad A local lemma at zero weight}
+Normalize $v(p)=1$. Fix a place and a primitive representative $(1,t)$ for one mark in an integral chart. Write $c\le v(t)$, $c\ge0$, and $d=\max(0,-v(\partial t))$. For a given mark the row is constant in frequency. At zero weight a single $\mathrm{GL}_2(\mathbb Z_p)$ change of basis preserves the integral input at both slots. A unit change of row is harmless after the preceding layers vanish. The input at zero weight is a column $(A,B)$ in $A_{\rm inf}^2$.
+
+Let the two slots be $u,pu$ with $1\le u<p$ and $pu<L$. Write $\theta_i$ for the evaluations at $i=0,1$. The evaluation rule in [O, Section 2.2] gives for each entry $Z$
+\[
+  v(\theta_1 Z)\ge\min(1,pv(\theta_0 Z)),\qquad
+  v(\theta_0 Z)\ge p^{-1}\min(1,v(\theta_1 Z)).                \tag{2}
+\]
+Indeed the truncated valuations are obtained from the same reduction modulo $p$. The first layer reads $\theta_i A+t\theta_i B$. In (3) write $A,B$ for their transports $\varphi^i A,\varphi^i B$. Uniqueness of the algebraic lift identifies the transported lift with that of the same $t$ at slot zero. In the kernel of that layer, $A+\langle t\rangle B$ is divisible by $\xi$ after transporting the slot to zero by Frobenius. The second reading is
+\[
+ \theta((A+\langle t\rangle B)/\xi)+(\partial t)\theta(B)      \tag{3}
+\]
+in those transported coordinates. The first term is integral. A common compatible root system for $t$ may be used after transport at either slot. A change of bracket changes the coefficient by an integral term. Thus the isolated lower bounds on the layers are $0,-d$ and the following implications.
+\begin{itemize}
+\item In the first-layer kernel, $v(\theta_i A)\ge c+v(\theta_i B)$.
+\item In the two-layer kernel, we have
+\[
+  v(\theta_i B)\ge d,\qquad v(\theta_i A)\ge c+d.             \tag{4}
+\]
+Indeed, for $d>0$ a smaller valuation of $\theta_i B$ would make the second summand in (3) nonintegral, precluding cancellation. For $d=0$ integrality suffices. Now apply the first-layer condition.
+\item If earlier constraints already force $v(\theta_i B)\ge r$, the second pivot is at least $\min(0,r-d)$.
+\end{itemize}
+These statements use [O, Sections 2.2--2.3]. Take a finite upper bound $D\ge d$. Compare to the isolated estimates $0,-D$ for each slot. In the next table gains are in units of the \emph{higher} slot, so a saving of $D-d$ at the lower slot counts as $p(D-d)$. The admissible reading order can be chosen by [O, Lemma 2.2, Pivots]. Additional slots are read last, retaining their isolated lower bounds by restriction of the kernel.
+\newpage
+\head{Savings for each pair of orders}
+\sub{4\quad Pair estimates}
+For orders $(i,j)$ at $(u,pu)$ let $q_{ij}$ be a lower bound on the improvement over the two isolated estimates, in higher-slot units. Relative to the baseline $0,-D$ of Section 3 we may take
+\[
+\begin{array}{c|l}
+(i,j)&q_{ij}\\\hline
+(1,1)&\min(1,c)\\
+(1,2)&\min(1,c+D)\\
+(2,1)&\min(1,c+pD)\\
+(2,2),\ p=2,\ D\le1&\min(1,c+2D)+D
+\end{array}
+\]
+\textbf{Proof.} For $(1,1)$ read the lower slot first. In its kernel $v(\theta_0 A)\ge c$. By (2) the upper reading has valuation at least $\min(1,pc,c)=\min(1,c)$.
+
+For $(1,2)$ read both upper layers first. Apply (2) to the two separate bounds in (4). In higher-slot units the lower first reading has valuation at least
+\[
+ \min\{1,c+d,pc+\min(1,d)\}=\min(1,c+d).
+\]
+The upper second layer saves at least $D-d$. Adding this gives at least $\min(1,c+D)$.
+
+For $(2,1)$ read both lower layers first. Equations (2) and (4) give for the upper first reading the lower bound
+\[
+ \min\{1,p(c+d),c+\min(1,pd)\}=\min(1,c+pd).
+\]
+The lower second layer saves at least $p(D-d)$ in the same units. This proves the third row. For $(2,2)$ use the same order. Now $v(\theta_1 B)\ge\min(1,2d)\ge d$ since $d\le D\le1$. Thus (3) makes the upper second pivot nonnegative, saving a further $D$. \hfill$\square$
+
+\sub{Integration}
+Only the slots indexed by zero and one are paired. For each order pattern its normalized contribution per mark is $q_{ij}$ times
+\[
+ \frac1R\int_{\substack{1\le u<p,\ pu<L\\ (o(u),o(pu))=(i,j)}}
+                   \frac{du}{pu^2}.
+\]
+At 2 the patterns are $12,22,21$, in that order, on intervals cut by $1,a,b/2,2$. At 3 they are $12,11,21$ with cuts $1,b/3,a,L/3$. With the factor 24 for all marks, put
+\[
+ B=\frac6R,\quad E=\frac{24}R(1/(2a)-1/b),\quad
+ J=\frac{24}R\left(\frac13-\frac1L-\frac12(1/b-1/(3a))\right).
+\]
+Here $B$ counts one unit on every 2-pair, $E$ counts one extra on $22$, and $J$ counts one on the mixed 3-pairs and half on $11$. For $p=2$ the third slot $4u$ occurs on $[1,L/4)$ and is read last without claiming any further saving.
+\newpage
+\head{Exceptional places}
+\sub{5\quad At 2}
+Let $m=v_2(X)$, so $m=0$ or $m\ge3$. Here are the inputs from [H, Sections 3 and 9.5]. For a primitive chart at 2 one can take the line corresponding to a nearest sixth root of unity $\omega$. It is a rational line, the determinant of the coordinate transformation is a unit at 2, and the coordinate has valuation $v(U-\omega)$. Complete the primitive integer target row to a unimodular basis. In that basis the transverse entry is a unit times $U-\omega$ by the determinant formula of [H, Section 3]. The other entry is a unit by primitivity. Their ratio $t$ is a fractional linear function with unramified integral coefficients and unit denominator. The coefficient rules in [H, Section 2] give
+\[
+ v(t)=v(U-\omega),\qquad v(\partial t)\ge\min(0,v(\partial U)).
+\]
+Fix this basis for both frequencies. The three cube roots of each sign are distinct modulo 2, so exactly one factor of $U^3\mp1$ has positive valuation whenever the product does.
+\begin{itemize}
+\item $m=0$. We have $v_2(B_1)\ge2$. Section 9.5 gives $v(T-1)=3/2$ and $v(\partial U)\ge-1$. The two distances to $1,-1$ for $U^3$ have equal valuation $3/4$, since their product has valuation $3/2$ and the two centers differ by 2. Thus $c=3/4,D=1$ work for all 24 marks.
+\item $3\le m\le6$. Here $v(T-1)=(6+m)/4>2$. One of the two distances for $U^3$ has valuation one and the other exceeds one. Cube roots separate modulo 2, so we may take $c=1$. The derivative estimate $v(\partial U)\ge\min(0,2v(T-1)-5)$ allows $D=1/2$ for $m=3$ and $D=0$ thereafter.
+\item $m\ge7$. Retain the six weighted simple targets of [H], of contact $m-4$. Their total deficit is at most $4s$ by scaling the lower bound $s$ to $m-4\ge3$. For the remaining 18 marks $v(T-1)=3$ and $v(\partial U)\ge0$ by [H]. Take $c=1,D=0$ on these only.
+\end{itemize}
+Applying Section 4 gives, in order, the following bounds for the total deficit at 2.
+\[
+ \begin{array}{c|l|r}
+ m&\text{upper bound}&\text{rounded upwards}\\\hline
+ 0&24\lambda-B-E&2.227\\
+ 3&3s+12\lambda-B-E/2&2.151\\
+ 4,5,6&6s-B&2.075\\
+ \ge7&4s-3B/4&.971
+ \end{array}
+\]
+In the first three rows every mark has zero weight, with $ms$ allowed for the entire desired gain. The order-two portion has normalized mass $\lambda$, so the isolated loss from the second layers is $24D\lambda$. In particular $b_2=2.23$ suffices.
+\newpage
+\head{The 3-adic cases and the cutoff}
+\sub{6\quad At 3}
+For each zero-weight mark considered here, $1-U$ is a unit. Use the chart $t=(\zeta-\zeta^2 U)/(1-U)-1$. Since both $\zeta-1$ and $\zeta^2-1$ have valuation $1/2$, we may take $c=1/2$. This is an integral shear of the primitive row after division by its unit first entry. Subtracting one changes the first coefficient of the ratio by at most an integral error. Thus [H, (3.2)] gives
+\[
+ v(\partial t)\ge\min(-1/2,1/2+v(\partial U)).
+\]
+We use [H, Section 9.6] for the bounds below. The contact with the rational line $[1:1]$ is used only in the joint pivot calculation.
+\begin{itemize}
+\item $y\equiv1\pmod3$. Since $B_1$ is powerful, $v_3(B_1)\ge2$. All 24 marks have $v(U)=1/4$ and allow $D=1$. The saving is at least $J$.
+\item $y\equiv-1\pmod3$. The six marks above the unit root $T\equiv2$ have $U^6\equiv-1$, so $U\not\equiv1$. They allow $D=1/2$. The remaining 18 marks have $v(U)=1/3$ and allow $D=7/6$. The isolated cost is $(6/2+18\cdot7/6)\lambda$. Even on the six marks with $c=D=1/2$, Section 4 gives $q_{12}=q_{21}=1$ and $q_{11}=1/2$. Thus the saving is $J$ on the full fiber.
+\item $m=v_3(X)\ge3$. The 18 marks with $v(U)=1/3$ again allow $D=7/6$, saving $3J/4$. On the six weighted marks keep the estimate of [H]. Their two contact depths are $m-u_i$, with $u_0=3/2,u_1=1/2$. Only the three short rows have positive content, each $1/2$. We include their total $3/2$ once in $H_v$. The loss from reducing the nominal first coefficients to contact minus one is bounded by $3\lambda\sum_i(1-(m-u_i)/3)_+\le2\lambda$. Their deficit is therefore at most $3(u_0g_0+u_1g_1)+2\lambda-3/2$.
+\end{itemize}
+In these three cases the respective upper bounds are
+\begin{align*}
+ &24\lambda-J<6.677,\\
+ &24\lambda-J<6.677,\\
+ &21\lambda+3(1.5\cdot.274+.5\cdot.118)+2\lambda-1.5-3J/4<6.678 .
+\end{align*}
+Thus $b_3=6.678$ suffices. Inserting both bounds into (1) gives
+\[
+  \log_2 X\le
+  \frac{\log64+.010+24(\log(3)/4-.3289)+2.23\log2+6.678\log3}
+  {.17183\log2}<98.65.
+\]
+The range $X\le2^{98}$ is immediate. Thus the estimate bounds the cube-full term in both orientations. \hfill$\square$
+\newpage
+\head{Two orientations and a reduction for triples}
+\sub{7\quad Applying the cutoff}
+The parameter sign matters in the residue cases of Section 6. The following table records the translation from the positive integer $X$ to the signed parameter.
+\[
+\begin{array}{c|c|c|c}
+ B_1 & y & y\equiv 1\pmod3 & y\equiv -1\pmod3\\\hline
+ X-1 & X & X\equiv1 & X\equiv-1\\
+ X+1 & -X & X\equiv-1 & X\equiv1
+\end{array}
+\]
+In the third case, $3\mid X$, the valuation is unchanged. In either orientation, the upper bound in Section 6 lies inside the range in [J]. The forward exclusion requires only the data for $y=X$ and the search for powerful predecessors. The reverse list requires the corresponding inputs for $y=-X$ and powerful successors. The two reported examples are verified directly by
+\[
+ 2^3+1=3^2,\qquad 23^3+1=2^3\cdot3^2\cdot13^2 .
+\]
+The forward exclusion also rules out consecutive cube-full integers.
+
+\sub{7.1\quad A reduction using only the forward direction}
+\textbf{Lemma.} Let $m\ge2$. If $(m-1)m(m+1)$ is powerful then $m^2-1$ is powerful and $m^2$ is 4-full.
+
+\textbf{Proof.} Put $A=(m-1)(m+1)$. A common divisor of $A$ and $m$ divides $m^2-A=1$. Every prime in the powerful product $Am$ therefore occurs entirely in one of the two coprime factors. Both $A$ and $m$ are powerful. Squaring $m$ doubles each positive exponent to at least four. \hfill$\square$
+
+Since $A+1=m^2$, the lemma produces exactly the configuration asked for in \href{https://www.erdosproblems.com/366}{problem 366}. It does not require the two endpoints to be coprime. A negative answer to 366 therefore rules out a powerful product of three consecutive positive integers, the $k=3$ case of \href{https://www.erdosproblems.com/137}{problem 137}. Three individually powerful terms would have a powerful product, giving the conclusion for \href{https://www.erdosproblems.com/364}{problem 364} as well.
+
+The lemma and both implications are independent of the spectral hypotheses. For longer products, primes can be shared between the middle term and other factors. The argument gives no exclusion for $k\ge4$.
+
+\newpage
+\head{Formalization and verification}
+\sub{8\quad What is checked}
+The \href{https://github.com/jefferythewind/erdos-problems/tree/main/lean}{Lean project} distinguishes the forward and reverse systems. In each direction the two analytic inputs refer to a common family of measurements. They apply above the starting threshold independently of the fullness conditions.
+
+\textbf{Spectral input.} Supply the normalized comparison for constant marks, with the target charges and scalar subtraction, and the existence of the lifted evaluations and attained readings for the indicated orders in every allowed chart. The system includes a ring, Frobenius, evaluation and valuation laws. Lean derives the layer calculation from the supplied lift and division laws.
+
+\textbf{Map input.} Supply the polynomial root equations, the height identity with its Mahler measure majorant, the P2 bound for $\Phi$, finite support, the local root types and coefficient estimates, and the isolated estimates on the other marks. Lean checks the coordinate selection, integrals, exceptional losses, global summation and cutoff. No concrete number-field or Witt-vector instance is constructed here. Whether the inputs faithfully specialize the cited papers is the main review question.
+
+\textbf{Finite input.} Section 7 uses the two search directions separately. Neither is certified by the candidate count below. The Lean theorem \texttt{to366} proves the elementary reduction without these inputs. The theorem \texttt{conditional\_triples} combines it with the forward analytic and finite hypotheses.
+ \sub{Reproducing the formal checks}
+Use Lean 4.34.1 and mathlib v4.34.1. From \texttt{lean/}, run
+\begin{verbatim}
+lake exe cache get
+lake build
+lake env leanchecker -v Erdos366 Reverse Triples Consequences
+\end{verbatim}
+The build reports the standard axioms used by the main declarations. Hypotheses remain theorem parameters even when absent from the axiom list. The manuscript, Lean code and numerical checks were developed with substantial assistance from ChatGPT.
+\newpage
+\head{Reproduction and references}
+\sub{8.1\quad Numerical checks}
+\textbf{Arithmetic.} In \texttt{verification/}, run \texttt{python3 verify\_366.py}. The script derives the unit gains from the order-one and order-two integrals of [H, Section 8.3], checks the upper bound for $\Phi$ using its interval formula, computes the savings both by reciprocal intervals and by direct subdivision of the base frequency, and checks every deficit, the starting threshold and the final strict inequality. It uses exact fractions with logarithm enclosures from the series for $2\operatorname{arctanh}z$. The printed decimals are for display only.
+
+\textbf{Count of candidates.} Run the commands in the header of \texttt{count\_3full.cpp}. Unique factorization represents a 3-full integer as $a^3b^4c^5$ with $b,c$ coprime and squarefree. For a given prime, the exponent modulo three determines whether its residual contribution is $0,4$ or $5$. The program counts by summing
+\[
+ \left\lfloor\sqrt[3]{\left\lfloor10^{31}/(b^4c^5)\right\rfloor}\right\rfloor
+\]
+over the allowed pairs, correcting root approximations by integer comparison. This gives $100{,}053{,}270{,}534$ including one. Jain's log has 103 contiguous ranges with this total, $200{,}106{,}541{,}067$ neighbour tests and two hits. They are $8+1=9$ and $12167+1=12168$ with powerful successors. This count checks the size of the input set only. We rely on [J] for the reported exclusion and the completeness of the reverse list.
+
+\textbf{Review priorities.} Check the two-layer kernel restrictions in Section 3 against the precise Witt-vector lift convention. Check the transfer from [H, (8.5)] to (1) using the joint sum of pivots with the original scalar correction. Review the local coefficient bounds imported from [H] and the finite search before relying on the conclusion.
+\sub{Acknowledgements and references}\raggedright
+{\small I thank the authors below for making their arguments and computations available for scrutiny. I also thank B.~T. Cameron for publishing an \href{https://github.com/CameronBenT93/erdos-366}{independent search}. Corrections and related references are welcome.\par}
+{\small
+[O] OpenAI, \href{\OAI}{\emph{Absolute spectral height inequalities on the projective line}}, Dec. 14, 2026, preprint. See \href{\OAI\#L793-L857}{the gain and spectral inequality}, \href{\OAI\#L892-L947}{evaluation and pivots}, \href{\OAI\#L1137-L1194}{the two isolated layers} and \href{\OAI\#L1580-L1598}{unrestricted weights}.\par
+[H] Kika Zen-U Hotta, \href{https://hexagonmath.org/2612.02415v1}{\emph{Beal's conjecture, Pillai's equation and the strong Fermat--Catalan conjecture}}, Hexagon 2612.02415v1, Dec. 15, 2026. See Sections 3, 8, 9, especially pp. 11--16.\par
+[J] Bhav Jain, \href{https://doi.org/10.5281/zenodo.25139770}{\emph{Cube-full numbers with a powerful neighbour up to $10^{31}$}}, Dec. 13, 2026. \href{https://github.com/BhavJain07/open-problems-results/tree/96c49cfcace68f46eaf6119cbee754f3dd96fb5c/results/erdos-366}{Code, logs and audit files}.}
+\end{document}

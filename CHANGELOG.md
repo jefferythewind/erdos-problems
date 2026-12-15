@@ -1,0 +1,12 @@
+# Version history
+
+## Version 3 · 15 December 2026
+
+- Unified the two orientations of the neighbour problem in one manuscript.
+- Added the reduction from a powerful product of three consecutive integers to #366, covering #364 and length three of #137 conditionally.
+- Combined the forward, reverse and triple arguments in the default Lean build.
+
+## Earlier work · 15 December 2026
+
+- [Version 2](https://github.com/jefferythewind/erdos-366/tree/2df2c934ffea91f60ff219f705f6d3fc96cd4fed) sharpened the proposed cutoff to $2^{98.65}$. The [extended forward Lean model](https://github.com/jefferythewind/erdos-366/tree/f2fdcc52523584d1de57c11c62ab1dcbd22a973b/lean) followed.
+- [Version 1](https://github.com/jefferythewind/erdos-366/tree/2315ad7f0f1a93f70cb6f455e5fe2ea5246bd050) introduced the two-frequency argument with cutoff $2^{100.70}$.

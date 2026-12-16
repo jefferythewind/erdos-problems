@@ -1,5 +1,12 @@
 # Version history
 
+## Powerful progressions and polynomial shifts · 15 December 2026
+
+- Added the proposed gap exponents under abc, the unconditional construction and a restriction on repeated prime factors in #938 gaps.
+- Added the #938 spacing and square-count notes, data and verification programs, including the separate conditional analysis of gaps that are powers of two or three.
+- Added the polynomial budget result, signed-digit examples and exhaustive small tests.
+- Added four Lean modules. See [review notes](RESEARCH.md) for proof boundaries and reproduction commands.
+
 ## Short blocks draft · 15 December 2026
 
 - Added the proposed extension of #137 through length 17 with the paper, audit and reproducible computations.

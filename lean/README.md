@@ -102,3 +102,15 @@ This is a stronger input than the source papers alone. It includes the applicati
 2. `rows` requires a valid progression for every residue modulo 30030 and every covered length, with a bounded exclusion for each exceptional row. The Lean index is the first index of the progression. The file patterns.txt instead records the centre index and original centre residue. Subtract the step to recover the first index and subtract the centre index to recover the start residue. See patterns.py, cross.py and the two sieves.
 
 The [verification suite](../verification/blocks17/README.md) provides computational evidence for both inputs. No output file is trusted by the Lean kernel. Lean proves the transfer of cleanliness from residues to actual factors, division by the step, the cutoff reduction, and the small-start conclusion. The proof does not use the #366 finite hypothesis.
+
+## Progressions and #938
+
+[Progressions.lean](Progressions.lean) distinguishes arbitrary powerful progressions from triples with empty open gaps. Theorems seven and primitive_prime refute a proposed prime-power gap obstruction for arbitrary progressions. The theorem middle proves the mod-four condition at an odd gap. For consecutive triples square_barrier proves d² < 4m with m the centre, and scale_barrier bounds every dilation of a fixed progression. These declarations require no analytic or search inputs. The enumeration and the proposed restriction on gap primes are outside Lean. Replay with `LEAN_NUM_THREADS=1 lake env leanchecker -v Progressions`.
+
+[Spacing.lean](Spacing.lean) proves the unconditional spacing theorem for #938. Two positive integers have the same squarefree part exactly when their product is a square. The theorem uses square witnesses for all three products and assumes the two progressions are nonproportional. The proof bounds the squared distance between two rescaled pairs of square roots and uses parity to obtain a strict factor of four. Replay with `LEAN_NUM_THREADS=1 lake env leanchecker -v Spacing`.
+
+[Pell23.lean](Pell23.lean) proves the norm and residue identities and the subsequence for parameter 23. It checks the concrete powerful triple and that the last entry is nonsquare. The two empty gaps are established by external calculations. Replay with `LEAN_NUM_THREADS=1 lake env leanchecker -v Pell23`.
+
+## Gap exponents
+
+[Chan.lean](Chan.lean) proves that the scale of a reduced powerful progression is powerful and that the fourth power of the radical of the reduced product divides the scale times the squared product. It also checks the pair extension, the identities for lengths three and four and coprimality for length three. Run `lake build Chan` and `lake env leanchecker -v Chan`. The Pell lift, use of Granville’s theorem, asymptotic arguments and full exponent result remain outside Lean.

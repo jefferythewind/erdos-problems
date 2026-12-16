@@ -9,4 +9,4 @@ rev = "v4.34.1"
 
 [[lean_lib]]
 name = "Erdos366"
-roots = ["Erdos366", "Reverse", "Triples", "Consequences", "Blocks17"]
+roots = ["Erdos366", "Reverse", "Triples", "Consequences", "Blocks17", "Progressions", "Spacing", "Pell23", "Chan"]

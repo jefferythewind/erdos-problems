@@ -1,0 +1,23 @@
+s lower 1.2480097015339926
+Phi upper -0.3155124900423153
+p=2, row 1 1.68206106870229
+p=2, row 2 4.17806106870229
+p=2, row 3 2.4418167938931297
+p=2, row 4 1.2073625954198473
+p=3, row 1 6.363358778625954
+p=3, row 2 10.50381679389313
+p=3, row 3 11.40897709923664
+p=3, row 4 6.326690839694656
+Upper bound on log2(m) in large range 54.16237346442135
+PASS: contradiction in large range assuming the analytic estimates.
+log2(m) upper, exceptional endpoint prime 5 68.51085288246655
+log2(m) upper, exceptional endpoint prime 7 72.56304924815757
+multiplicity 6 log2(m) upper 226.05460134402406
+multiplicity 7 log2(m) upper 114.19538803225879
+multiplicity 8 log2(m) upper 83.28593405207951
+multiplicity 9 log2(m) upper 68.80164670308145
+Consecutive AP, arbitrary gcd
+log2(m/d) constant 105.11581246412318 slope 12.912829352376262
+log2(m) constant 212.23162492824636 slope 25.825658704752524
+13-full gap log2(d) 15974.477648074731
+13-full gap log2(m) 31946.955296149463

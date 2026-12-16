@@ -1,0 +1,2 @@
+Checked 50 lift steps and 207 progressions of lengths 4 through 12
+Checked 12232 coprime input pairs and their minimal scales

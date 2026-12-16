@@ -1,5 +1,11 @@
 # Version history
 
+## Short blocks draft · 15 December 2026
+
+- Added the proposed extension of #137 through length 17 with the paper, audit and reproducible computations.
+- Added the conditional Lean theorem, a separate finite-range implication and a kernel check of all 2,160 small starts and lengths.
+- Retained the version 3 paper and its independent route to the length-three case.
+
 ## Version 3 · 15 December 2026
 
 - Unified the two orientations of the neighbour problem in one manuscript.

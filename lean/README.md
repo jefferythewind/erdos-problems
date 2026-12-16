@@ -79,3 +79,26 @@ The central issue for a reviewer is whether the following data can all be suppli
 | [Main theorem](Erdos366.lean) | Cover both ranges at $2^{98}$, bound the logarithm and apply the finite exclusion. |
 
 Corrections are welcome, especially on the precise correspondence between the two analytic interfaces and the cited results. This project was developed with ChatGPT using Lean and the work of the mathlib community.
+
+## Short blocks
+
+[Theorem](Blocks17.lean) · [Analytic input](Blocks17/Cutoff.lean) · [Local costs](Blocks17/Costs.lean) · [Arithmetic](Blocks17/Arithmetic.lean) · [Small starts](Blocks17/Starts.lean)
+
+The namespace is `Erdos366.Blocks17`. Run `lake build` and `LEAN_NUM_THREADS=1 lake env leanchecker -v Blocks17` from this directory. The default build prints the axioms for the main declarations. The hypotheses below are theorem arguments.
+
+- `short_blocks` rules out a powerful product of length 3 through 17 at any positive start, assuming `Comparison` and `Searches`.
+- `finite_range` assumes only `Searches` and covers $n+k-2 \le 2^{55}$.
+- `small_starts` has no search or comparison hypothesis. A kernel calculation checks a prime witness for all 144 starts and 15 lengths.
+
+### What Comparison requires
+
+For every eligible scaled triple with middle term at least $2^{55}$, supply the global comparison in Cutoff.lean and compatible local traces in Costs.lean. The code uses $q=1$ for ordinary triples and $q=5,7$ for the two endpoint exceptions. The middle term must be odd for an exception. The trace cases encode the local inputs before applying the pair estimates. A worst local deficit at each prime can bound its weighted average.
+
+This is a stronger input than the source papers alone. It includes the application of the map, the new local derivative estimates, the parameter and integral bounds and the charge at the exceptional endpoint. Correspondence to the concrete analytic construction is unformalized. Lean uses the existing abstract pair lemmas to derive the two deficit bounds. It then derives strict cutoffs at powers 55, 69 and 73, using elementary logarithm estimates. The sharper decimal cutoffs in the paper are checked separately in Python.
+
+### What Searches requires
+
+1. `centres` restricts ordinary triples through $2^{55}$ to centres 2, 3 and 49. See search.cpp and consecutive.cpp.
+2. `rows` requires a valid progression for every residue modulo 30030 and every covered length, with a bounded exclusion for each exceptional row. The Lean index is the first index of the progression. The file patterns.txt instead records the centre index and original centre residue. Subtract the step to recover the first index and subtract the centre index to recover the start residue. See patterns.py, cross.py and the two sieves.
+
+The [verification suite](../verification/blocks17/README.md) provides computational evidence for both inputs. No output file is trusted by the Lean kernel. Lean proves the transfer of cleanliness from residues to actual factors, division by the step, the cutoff reduction, and the small-start conclusion. The proof does not use the #366 finite hypothesis.

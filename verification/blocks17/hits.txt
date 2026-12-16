@@ -1,0 +1,5 @@
+Primes 28426
+Centres tested 687444098 hits 3
+2
+3
+49

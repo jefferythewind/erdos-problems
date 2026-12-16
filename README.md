@@ -1,8 +1,8 @@
 # Erdős Problems — Powerful Neighbours
 
-**Conditional results on Erdős problems #366 and #364, and the three-factor case of #137**
+**Conditional results on Erdős problems #366 and #364, and lengths 3 through 17 of #137**
 
-Timothy DeLise · Version 3 · 15 December 2026 · Research draft for review
+Timothy DeLise · Short blocks draft · 15 December 2026 · Research draft for review
 
 [Read the paper (PDF)](papers/powerful-neighbours/PowerfulNeighbours.pdf) · [LaTeX](papers/powerful-neighbours/PowerfulNeighbours.tex) · [Lean proofs](lean/README.md) · [Numerical checks](verification/README.md) · [References](references/README.md)
 
@@ -14,9 +14,17 @@ A positive integer is **powerful** if every prime dividing it occurs at least tw
 | [#366 — Cube-full then powerful](problems/366/README.md) | Only $(8,9)$ and $(12167,12168)$ | [two_sided](lean/Consequences.lean) |
 | [#366 — Consecutive cube-full integers](problems/366/README.md) | No such pair | [no_adjacent_cubefull](lean/Consequences.lean) |
 | [#364 — Three consecutive powerful integers](problems/364/README.md) | No such triple | [erdos364_of_366](lean/Triples.lean) |
-| [#137 — Powerful product of consecutive terms](problems/137/README.md) | Impossible for $k=3$. The case $k\ge4$ lies outside this result. | [length_three](lean/Triples.lean) |
+| [#137 — Powerful product of consecutive terms](problems/137/README.md) | Proposed exclusion for $3 \le k \le 17$. Larger lengths remain outside this argument. | [short_blocks](lean/Blocks17.lean) |
 
 > **Review status.** Lean checks the application in an abstract model. The analytic inputs specialize work by OpenAI and Kika Zen-U Hotta. Their correspondence to the concrete number-field and Witt-vector constructions remains to be verified. The finite exclusion and the reverse list rely on Bhav Jain’s reported search. [Inspect the exact assumptions](lean/README.md).
+
+## Short blocks in Erdős #137
+
+[Paper with audit appendix](papers/short-blocks/Blocks17Reviewed.pdf) · [Lean assumptions](lean/README.md#short-blocks) · [Search and replication](verification/blocks17/README.md)
+
+For lengths 3 through 17 the new argument selects three equally spaced entries. After dividing by the step, the middle term must be powerful away from 2 and 3. For certain blocks an endpoint may also have a single factor of 5 or 7. The draft gives separate cutoffs for these cases. The extension uses its own searches and does not depend on Jain’s computation.
+
+**Scope of the new proof.** Lean checks the implication from a specialized comparison with local trace data and two finite search obligations. The comparison includes our new local estimates. It remains to establish its concrete realization. The large searches and residue table are checked outside Lean. The unrestricted problem remains open in this work.
 
 ## Why the three problems are connected
 

@@ -1,19 +1,32 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.94in,headheight=15pt]{geometry}
-\usepackage{amsmath,amssymb,lmodern,xcolor,hyperref}
-\definecolor{ink}{HTML}{162F46}\definecolor{teal}{HTML}{006960}
-\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={Short blocks in Erdos problem 137}}
-\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
-\pagestyle{myheadings}\markboth{}{\textsf{\small POWERFUL PRODUCTS\qquad /\qquad WORKING NOTE\qquad 15 DEC 2026}}
-\newcommand{\head}[1]{{\Large\sffamily\bfseries\color{ink}#1\par}\smallskip}
-\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\hypersetup{pdftitle={Powerful products of consecutive integers Short blocks in Erdős problem 137}, pdfauthor={Timothy DeLise}}
 \newcommand{\D}{\partial}
 \newcommand{\LL}{\mathcal L}
 \newcommand{\res}{\operatorname{rad}}
-\begin{document}\color{ink}\raggedbottom
-\head{Short blocks in Erd\H{o}s problem 137}
-{\sffamily\color{teal}Timothy DeLise \quad /\quad Conditional research draft\quad /\quad 15 December 2026}
-\sub{1\quad A local question that controls fifteen lengths}
+
+\title{Powerful products of consecutive integers\\[4pt]{\large Short blocks in Erd\H{o}s problem 137}}
+\author{Timothy DeLise}
+\date{Research draft \enspace$\cdot$\enspace 15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study products of $k$ consecutive positive integers for $3\le k\le17$. A reduction to three equally spaced entries leads to a classification of triples that are powerful away from 2 and 3. For the longer blocks we allow an additional exceptional prime at one endpoint. Subject to explicit local and global estimates and finite searches, each product has a prime divisor of multiplicity one. The argument leaves larger values of $k$ open.
+\end{abstract}
+
+\section{A local question that controls fifteen lengths}
 Call a positive integer \emph{powerful away from 2 and 3} if $v_p(n)\ne1$ for every prime $p\ge5$. Write $S$ for this set, including 1. Our proposed classification is
 \[
  \boxed{\quad m\ge2,\quad m-1,m,m+1\in S
@@ -23,7 +36,7 @@ The exceptional triple $(48,49,50)$ illustrates why 2 and 3 matter. Its product 
 
 \textbf{Proposed consequence.} For each $3\le k\le17$ and each positive integer $n$, the product $n(n+1)\cdots(n+k-1)$ has a prime divisor occurring exactly once. This covers a finite set of lengths in \href{https://www.erdosproblems.com/137}{Erd\H{o}s problem 137}. Sections 9--12 handle lengths 13 through 17 by allowing one exceptional endpoint. The unrestricted question remains open.
 
-\sub{Reduction to the classification}
+\subsection*{Reduction to the classification}
 Index the block by $0,\ldots,k-1$. Mark an index if its entry is divisible by a prime $p\ge5$ that also divides another entry. Such a prime divides the difference of the indices, so $p<k$. If the whole product is powerful, every unmarked entry belongs to $S$.
 
 For $k\le12$ the only possible marking primes are $5,7,11$. For each $p<k$ take the residue $r_p=-n\bmod p$ and mark the indices $r_p,r_p+p,\ldots$ only when the list has at least two members. Enumerating all possible residues gives the following exact check, implemented in \texttt{cover.py}.
@@ -39,9 +52,7 @@ For $k\le12$ the only possible marking primes are $5,7,11$. For each $p<k$ take 
 \]
 Thus a powerful product of a covered length would contain three consecutive members of $S$. The classification forces $n\le48$. Direct integer division excludes all $48\cdot10=480$ remaining products. At length 13, the residues $(3,5,0)$ for $(5,7,11)$ mark $0,3,5,8,11,12$. This defeats this covering test only.
 
-\newpage
-\head{The analytic reduction}
-\sub{2\quad Modification of the two-frequency argument}
+\section{Modification of the two-frequency argument}
 Assume $m-1,m,m+1\in S$ and $m\ge2^{55}$. Take $X=m^2$, $B_1=X-1$, $C=1$ in the degree-24 map P of [H]. At every $p\ge5$ the positive orders of $X$ are at least four. Positive orders of $B_1$ are at least two. We import the general comparison and local calculus of [O,H] as in [N, Sections 2--4]. We do not apply the full-endpoint conclusion of [H, Proposition 9.1] to these weakened hypotheses.
 
 Use all roots $U$ with $T=U^6$ and
@@ -63,13 +74,13 @@ We use $\Phi$ with the entire scalar contact correction included. If $b_p$ bound
 \]
 See Appendix A for the common chart, the weight scaling and checks of the local errors. Define $r=v_p(X)$ separately at each prime. The logarithmic parameter is $X=m^2$ even at primes where the original endpoint hypotheses fail. The gain $sr$ is charged on the full order, including any order two at the exceptional primes.
 
-\newpage
-\head{Pair gains and the prime 2}
-\sub{3\quad Keeping the joint constraints}
+\section{Keeping the joint constraints}
 Normalize $v(p)=1$. At zero weight let $0\le c\le v(t)$ for the common integral coordinate and let $D\ge0$ with $v(\D t)\ge-D$. The isolated order-two loss per point is $D\lambda$. In the higher-slot units of [N, Section 4] the improvements for orders at $u,pu$ are
 \[
- q_{11}=\min(1,c),\quad q_{12}=\min(1,c+D),\quad
- q_{21}=\min(1,c+pD),\quad q_{22}=\min(1,c+2D)+D,
+\begin{aligned}
+ q_{11}&=\min(1,c), & q_{12}&=\min(1,c+D),\\
+ q_{21}&=\min(1,c+pD), & q_{22}&=\min(1,c+2D)+D,
+\end{aligned}
 \]
 where the last formula is used only at 2 for $0\le D\le1$. These are lower bounds relative to the stated isolated estimates. We pair only the first two slots of each orbit. At 2 the cuts are $1,a,b/2,2$ with orders $12,22,21$. At 3 they are $1,b/3,a,L/3$ with orders $12,11,21$, followed by an unpaired interval. Integrating $du/(pRu^2)$ and multiplying by 24 gives
 \[
@@ -78,7 +89,7 @@ where the last formula is used only at 2 for $0\le D\le1$. These are lower bound
 \]
 Here $B$ is one unit on every 2-pair, $E$ one extra on $22$, and $J$ one on the mixed 3-pairs and half on $11$.
 
-\sub{4\quad The new order-two case at 2}
+\section{The new order-two case at 2}
 Let $r=v_2(X)$ and $V=T-1$. For $r=2$, [H, Section 9.5] gives $v(V)=2$. Its logarithmic differentiation of $X=-V^4(1-8/V)^3/(64(1+V)^3)$ has coefficient
 \[
  \frac{V^2+20V-8}{V(1-8/V)(1+V)}
@@ -87,9 +98,7 @@ of valuation one. The other terms have valuation at least $-1$, hence $v(\LL(V))
 
 For $r=0$, odd $m$ gives $v_2(X-1)\ge3$ and the original $(3/4,1)$ applies. For $r=4,6$ take $(1,0)$. For $r\ge8$ the six simple contacts $r-4\ge4$ permit full scaling and the other 18 allow $(1,0)$ by [H, Section 9.5].
 
-\newpage
-\head{The prime 3}
-\sub{5\quad A single factor of 3 in the neighbour product}
+\section{A single factor of 3 in the neighbour product}
 Let $r=v_3(X)$ and $h=v_3(X-1)$. At every zero-weight point with $v(U)>0$ use the coordinate $t=(\zeta-\zeta^2U)/(1-U)-1$. Then $c=1/2$ and [H, (3.2)] gives
 \[
  v(\D t)\ge\min(-1/2,1/2+v(\D U)).
@@ -112,9 +121,7 @@ The additive errors are integral since both denominators are units, and the loga
 \]
 This gives $D=4/3,14/9$, respectively. The total isolated cost is at most $(6\cdot4/3+18\cdot14/9)\lambda=36\lambda$. All 24 marks receive their share of $J$. This derivation is a proposed refinement of the coarse order-one treatment in [H].
 
-\newpage
-\head{Positive order at 3 and the cutoff}
-\sub{6\quad When $3$ divides the middle term}
+\section{When \texorpdfstring{$3$}{3} divides the middle term}
 For $r=v_3(X)>0$ use the splitting of [H, Section 9.6]. One root $T$ is near one and the other three have $T=9W$, $v(W)=0$, $v(W-1)=r/3$.
 
 If $r=2$ the simple root is in $\mathbb Q_3$ and $v(T-1)=2$. It has a sixth root in $1+3\mathbb Z_3$. Indeed write $T=1+9a$ and solve $((1+3z)^6-1)/9=a$ by Hensel's lemma, since the polynomial reduces to $2z$ modulo 3. All six points thus lie in the tame field $\mathbb Q_3(\zeta)$. An integral primitive chart has $v(\D t)\ge-1/2$ by [H, Section 2.1]. Use zero weight on these six, neglect their nonnegative content and claim no pair improvement there.
@@ -123,7 +130,7 @@ On the other 18 put $Z=W-1$, so $64X=(1-9W)Z^3/W^3$. The coefficient of $\LL(Z)$
 
 For $r\ge4$ use $D=7/6$ on the 18 points as in [H]. At the six simple points the offsets are $3/2,1/2$ with content $3/2$ in total. The cost of lowering the scaled coefficient from $3c/4$ to $c-1$ is at most $3\lambda\sum_{u\in\{3/2,1/2\}}(1-(r-u)/4)_+\le3\lambda/2$. Write $G=3(1.5\cdot .292+.5\cdot .125)$.
 
-\sub{7\quad Deficits and conclusion}
+\section{Deficits and conclusion}
 \[
 \begin{array}{c|c|l|r}
 p&r&\text{upper estimate}&\text{rounded up}\\\hline
@@ -139,9 +146,7 @@ p&r&\text{upper estimate}&\text{rounded up}\\\hline
 \]
 Taking $b_2=4.18$, $b_3=11.41$ in (1) gives $\log_2 m<54.163$, contradicting $m\ge2^{55}$. This is a contradiction in the large range only.
 
-\newpage
-\head{Finite verification and scope}
-\sub{8\quad Exhaustive enumeration through $2^{55}$}
+\section{Exhaustive enumeration through \texorpdfstring{$2^{55}$}{2 to the power 55}}
 Each candidate middle term has the unique form
 \[
  m=d\,a^2 b^3,\quad d\in\{1,2,3,6\},\quad
@@ -158,12 +163,10 @@ The search strips powers of 2 and 3 from both neighbours, then divides out each 
 
 The run found exactly $2,3,49$. A separate direct sieve through $10^7$ agrees on all three hits and the count of $10{,}977$ candidates. Thus, independently of the analytic estimates, the computation excludes powerful products for $3\le k\le12$ whenever $n+k-2\le 2^{55}$.
 
-\sub{9\quad Extending the reduction beyond length 12}
+\section{Extending the reduction beyond length 12}
 For $13\le k\le17$ use the same marking rule, including 13 when $k>13$. For $d\in\{1,2,3\}$ consider three unmarked indices $i,i+d,i+2d$ with $d\mid n+i$. Division by $d$ preserves membership in $S$. The resulting triple has centre $m=(n+i+d)/d$. The classification implies $n\le48d\le144$, and direct division excludes those starts. At length 13 this leaves $n\equiv21,791,1507,2277\pmod{2310}$. We now treat those and the other exceptional patterns together.
 
-\newpage
-\head{One exceptional endpoint}
-\sub{10\quad An odd centre and a controlled loss}
+\section{An odd centre and a controlled loss}
 For a remaining pattern take $d\in\{1,3\}$, $j=i+d$, $d\mid n+i$, with $j$ unmarked and $m=(n+j)/d$ odd. Require that exactly one endpoint is marked, and by just one repeated prime $q\in\{5,7\}$. A powerful block would then imply $m\in S$ and $v_p(m^2-1)\ne1$ at every $p\ge5$ except possibly $q$. Indeed an odd prime cannot divide both neighbours. At $n=21\bmod 2310$, $k=13$, take $j=10,d=1$. Only index 9 of this triple is marked, by 5.
 
 Assume $m\ge2^{55}$. The analysis in Sections 2--7 applies unchanged off $q$. At $q$ only $v_q(X-1)=1$ requires a change. In this case all 24 roots lie over a tame extension of ramification index at most two after unramified enlargement. To see this, put $Q(T)=T^2+18T-27$ and $w^2=1-X$. Write $T=V^2$ so that
@@ -173,15 +176,13 @@ Assume $m\ge2^{55}$. The analysis in Sections 2--7 applies unchanged off $q$. At
 Modulo the maximal ideal, $Q$ has distinct nonzero roots because its discriminant is $432$ and its constant term is $-27$. Both signs therefore give separable equations in $V$ on reduction. Hensel lifting over an unramified enlargement with $w$ adjoined gives all their roots. The cube roots of $V$ are also obtained by unramified lifting, since $V$ is a unit and $q>3$. Every original $U$ occurs with $V=U^3$.
 
 At $q$ take zero weight and an integral coordinate. The tame estimate of [H, Section 2.1] gives $v(\partial t)\ge-1/2$. Dropping nonnegative content, the extra loss in (1) is therefore at most $24\lambda(1/2)\log q$. Oddness permits $b_2=1.683$. Keeping $b_3=11.41$ yields
-\[
- 2(s-1)\log m\le \log64+.010+24(\tfrac14\log3+\Phi)
-       +1.683\log2+11.41\log3+12\lambda\log q.
-\]
+\begin{multline*}
+ 2(s-1)\log m\le \log64+.010+24(\tfrac14\log3+\Phi)\\
+ {}+1.683\log2+11.41\log3+12\lambda\log q.
+\end{multline*}
 \texttt{bounds.py} gives $\log_2 m<68.511$ for 5 and $<72.564$ for 7. Including small $m$, it suffices to search $x=n+j=dm\le d\,2^{69}$ or $d\,2^{73}$, respectively. No classification of all such exceptional triples is needed.
 
-\newpage
-\head{The remaining block search}
-\sub{11\quad Complete residue check}
+\section{Complete residue check}
 Every test of Section 9 and the choice in Section 10 depends only on $n$ modulo $M=2\cdot3\cdot5\cdot7\cdot11\cdot13=30030$. The parity condition in Section 10 is valid because its steps are odd. \texttt{patterns.py} first checks Section 9 and otherwise selects the lexicographically first $(q,d,j)$ allowed in Section 10.
 \[
 \begin{array}{c|rrr}
@@ -195,25 +196,26 @@ Every test of Section 9 and the choice in Section 10 depends only on $n$ modulo 
 \]
 Each row totals $M$. The last two columns yield 720 records $(x\bmod M,j,k,q,d)$. Every chosen step for 7 is one.
 
-\sub{12\quad Enumeration and witnesses}
+\section{Enumeration and witnesses}
 Since $x$ is odd and in $S$, Section 8 gives $x=h b^3 a^2$ with $h=1,3$, $a$ odd, $b$ squarefree and coprime to 6. For every residue $c=h b^3\bmod M$, \texttt{sieve.cpp} tabulates the odd residues $a_0$ with $ca_0^2$ in a recorded centre class. For each admissible $b\le\lfloor(2^{73})^{1/3}\rfloor=21137967$ it iterates $a=a_0+Mt$ from $t=0$ through the bound, testing each matching record with $j<x$ and the correct cutoff. The products use unsigned 128-bit arithmetic. Even the first overshoot is bounded by $2\cdot2^{73}+6\cdot2^{73}M^2<2^{128}$.
 
 There were $358{,}720{,}559$ block tests. A separate count using M\"obius inversion for squarefreeness and counting complete periods plus a final interval agrees. For each prime $17\le p\le10000$, the sieve looks for $i=-n\bmod p$ with $i<k$ and $p^2\nmid n+i$. Since $k\le p$, this certifies a singleton. The 22 survivors each have such a witness with $10000<p\le41399$, checked by \texttt{finish.py}. The file \texttt{witnesses.txt} lists $(n,k,i,p)$. This completes the conditional reduction.
 
-\newpage
-\head{Verification and dependencies}
-\sub{13\quad What the calculations establish}
+\section{What the calculations establish}
 Without using the analytic estimates, the two searches and residue checks exclude powerful blocks for $3\le k\le17$ whenever $n+k-2\le2^{55}$. Indeed the scaled centre of any ordinary triple is then at most $2^{55}$, and the exceptional search covers a larger interval. The larger endpoint cutoffs apply only to the selected patterns.
 
 The finite proof consists of two enumerations. The first uses \texttt{search.cpp}, \texttt{hits.txt}, \texttt{cover.py} and \texttt{audit.py}. The second uses \texttt{patterns.py}, \texttt{sieve.cpp}, \texttt{count.cpp} and \texttt{finish.py}. See the accompanying README for reproduction commands. The independent counts check the sizes of the searches. They do not by themselves certify every rejection.
 
-\sub{14\quad Conditional inputs}
+\section{Conditional inputs}
 The global conclusion requires the comparison and local rules in [O,H] as applied here. In particular it requires that the joint estimates of [N, Sections 3--4] hold in the concrete common chart, that the changed interval and weight parameters are admissible, and that the refinements at 2 and 3 in Sections 4--6 hold. Section 10 uses only the tame bound at the additional prime. The numerical inequalities are checked separately in \texttt{bounds.py}.
 
 The accompanying Lean module \texttt{Blocks17} proves the reduction from \texttt{Comparison} and \texttt{Searches}. It checks the joint cost arithmetic, the three integer cutoffs and all 2,160 small products. The local analytic data, their assembly into the comparison and the large searches remain hypotheses. This AI-assisted draft has not been independently reviewed and makes no priority claim. No result for arbitrary lengths follows from this finite covering.
 
-\sub{References}\begingroup\raggedright\small
+\section*{References}\begingroup\raggedright\small
 [O] OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex}{\emph{Absolute spectral height inequalities on the projective line}}, Sections 2--3, December 2026.\par
 [H] Kika Zen-U Hotta, \href{https://hexagonmath.org/pdf/2612.02415v1}{\emph{Beal's conjecture, Pillai's equation and the strong Fermat--Catalan conjecture}}, Sections 2, 3, 8 and 9, December 2026.\par
 [N] Timothy DeLise, \href{https://github.com/jefferythewind/erdos-problems/blob/080802e36c558c620a3083f520b1a899ea993f4e/papers/powerful-neighbours/PowerfulNeighbours.pdf}{\emph{Powerful Neighbours}}, version 3, December 2026.
-\endgroup\input{extra.tex}\end{document}
+\endgroup
+
+\input{extra.tex}
+\end{document}

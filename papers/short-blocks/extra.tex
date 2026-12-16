@@ -1,11 +1,11 @@
-\newpage
-\head{Audit of the analytic argument}
-\sub{A.1\quad What the comparison permits}
+\appendix
+\section{Audit of the analytic argument}
+\subsection{What the comparison permits}
 Use [O, Theorem 3.3] once for each constant nonrational mark. Take the splitting field with $\zeta$ adjoined. Choose a primitive integral target completed to $\mathrm{GL}_2(\mathbb Z)$ for each place, with one fixed basis throughout the frequencies. At zero weight the input is $A_{\rm inf}^2$ and the coordinate changes needed here are integral shears, exchanges, or completions of primitive rational rows. At positive weight take the contact depth times $w_j\log p$ on the short or long line of type $j$. The target charge scales by that same depth. The positive target heights make the cap inactive.
 
 Write $D_v^0$ for the weighted sum of pivots before scalar correction. In normalizing, divide by $R\log p$, subtract the target charge in those units and add the row content once. The scalar subtraction in [O] moves to the right in full. The negative cross term of [H, Section 8.3] uses a constant mark on the three intervals. The positive reflection bound uses all ordered pairs, including the diagonal. Contact uses the prime powers $2,3,4$. No contact term is rebated on account of the joint pivot estimates.
 
-\sub{A.2\quad Check of the pair lemma}
+\subsection{Check of the pair lemma}
 For the primitive row $(1,t)$ choose $0\le c\le v(t)$ and $d=\max(0,-v(\partial t))\le D$. For a column $(A,B)$ in the first kernel, $v(\theta_i A)\ge c+v(\theta_i B)$. Transport by $\varphi^i$ to slot zero. Uniqueness of the algebraic lift preserves $t$, since $\theta_i=\theta\varphi^i$. The bracket contribution to layer two is integral by divisibility by $\xi$ in $A_{\rm inf}$. The other term is $(\partial t)\theta_i B$. Thus in the two-layer kernel $v(\theta_i B)\ge d$. This uses the actual $d$, not an upper estimate for it.
 
 By [O, Section 2.2] the truncated valuations of any entry $Y$ satisfy
@@ -14,9 +14,7 @@ By [O, Section 2.2] the truncated valuations of any entry $Y$ satisfy
 \]
 Read both upper layers first for $12$, both lower layers first for $21$ and $22$, and the lower layer first for $11$. In upper-slot units the mixed cases save at least $\min(1,c+d)+(D-d)$ and $\min(1,c+pd)+p(D-d)$ respectively. These dominate Section 3. For $22$, $\min(1,2d)\ge d$ gives the extra $D$. A third slot at 2 is read last, keeping only its isolated estimate. The pivot lemma in [O] permits these orders.
 
-\newpage
-\head{Stress tests and independent checks}
-\sub{A.3\quad Error terms at the exceptional places}
+\subsection{Error terms at the exceptional places}
 In Section 4 the numerator valuations are $4,4,3$ and the denominator valuation is 2. The logarithmic derivative of the rational nonunit $X$ may cost one unit. The same allowance covers the rational powers of 2. Only the unit factors $1-8/V$ and $1+V$ require additive differentiation. No additive error is divided by a nonunit here.
 
 For Section 5, $v(3Z\mathcal L(9)/(1-Z))\ge2-u>0$. The other additive errors are integral. At the two slopes the coefficient valuations are $1$ and $4/3$, respectively. Passing to $U$ costs one unit since $v_3(6)=1$. This gives precisely the two losses in Section 5. Root counts refer to all 24 marks at each fixed place.
@@ -25,7 +23,7 @@ In Section 6, write $Z=W-1$ on the 18 nonsimple points at $r=2$. Differentiating
 
 At 5 and 7 the auxiliary polynomial in Section 10 has separable reduction over an unramified enlargement. The tame bound applies to the field containing the chosen coordinate by [H, Section 8.2], regardless of the ramification of the ambient splitting field. A second check is $D_{E_B}(1)=12$ for the twelve index-two centres, using the notation of [H, Section 9.3].
 
-\sub{A.4\quad Sensitivity and reproducibility}
+\subsection{Sensitivity and reproducibility}
 Subtract the rounded upper bound on the right of (1), modified as in Section 10, from $2(s-1)e\log2$ at the respective exponents $e=55,69,73$. The three differences exceed $.2879,.1681,.1502$. Without the $3J/4$ saving at $v_3(X)=2$ all three comparisons with these uniform constants fail. This is a stress test of this proof, not evidence against the conclusion.
 
 The separate sorting search in \texttt{consecutive.cpp} reproduces the three centres. The second block sieve in \texttt{independent.cpp} reproduces every final witness. The gcd check in \texttt{cross.py} verifies the input table and small-prime marking by a different test. These checks are computational, with no claim of formal certification or external review.

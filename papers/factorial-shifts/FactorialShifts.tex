@@ -1,19 +1,32 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.94in,headheight=15pt]{geometry}
-\usepackage{amsmath,amssymb,lmodern,xcolor,hyperref}
-\definecolor{ink}{HTML}{162F46}\definecolor{teal}{HTML}{006960}
-\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={Polynomial shifts of factorials}}
-\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
-\pagestyle{myheadings}\markboth{}{\textsf{\small FACTORIAL SHIFTS\qquad /\qquad WORKING NOTE\qquad 15 DEC 2026}}
-\newcommand{\head}[1]{{\Large\sffamily\bfseries\color{ink}#1\par}\smallskip}
-\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\hypersetup{pdftitle={Polynomial shifts of factorials and perfect powers}, pdfauthor={Timothy DeLise}}
 \newcommand{\D}{\partial}
 \newcommand{\LL}{\mathcal L}
 \newcommand{\res}{\operatorname{rad}}
-\setlength{\emergencystretch}{2em}\begin{document}\color{ink}\raggedbottom
-\head{How far can a polynomial shift take a factorial?}
-{\sffamily\color{teal}Timothy DeLise \quad /\quad Research draft \quad /\quad 15 December 2026}
-\sub{1\quad A worst-case interpretation of Goel's Question 5.3}
+
+\title{Polynomial shifts of factorials\\and perfect powers}
+\author{Timothy DeLise}
+\date{Research draft \enspace$\cdot$\enspace 15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the largest index $n$ at which $n!+f(n)$ can be a perfect $k$th power or a positive $k$-full integer as the integral polynomial $f$ varies within given degree and height bounds. For fixed $k\ge2$, an upper estimate under the $abc$ conjecture and an unconditional construction agree to leading order when the height budget is at least the degree budget. For every $d\ge1$ the construction gives a monic polynomial of degree and height at most $d$ for which $(2d+1)!+f(2d+1)$ is a square.
+\end{abstract}
+
+\section{Goel's question for a family of polynomials}
 For $d\ge0$, $H\ge1$ integers, consider nonzero $f\in\mathbb Z[X]$ of degree at most $d$ whose coefficients have absolute value at most $H$. Let $N_k(d,H)$ be the supremum of the positive indices $n$ for which some such polynomial gives $n!+f(n)=m^k$ with $m\ge0$. Let $P_k$ use any positive $k$-full value instead, meaning each prime present occurs at least $k$ times. Take an empty supremum to be zero. This is a maximum over a budget of polynomials, with no assertion that every fixed polynomial comes close to the bound. Fix the integer $k\ge2$ throughout. Write
 \[
  L=\log H,\quad T=2+d+L,\quad D=d+\frac L{\log T},\quad c=\frac{k}{k-1}.
@@ -26,16 +39,14 @@ All logarithms are natural. The following is a proposed answer to the polynomial
 \]
 \textbf{Matching construction, unconditional.} If $H\ge d$, both quantities are at least $(c-o(1))D$. For positive $d$ one may require exact degree $d$ and prescribe any leading coefficient from 1 to $H$, including 1 or $H$. Thus for squares the sharp leading constant in this range is 2 under abc. The construction also shows that 2 cannot be decreased in a uniform upper bound over all budgets.
 
-\sub{A simple exact consequence without abc}
+\subsection*{A simple exact consequence without abc}
 For every $d\ge1$ and every $1\le b\le d$ there is a degree-$d$ polynomial with leading coefficient $b$ and height at most $d$ such that $(2d+1)!+f(2d+1)$ is a square. For instance,
 \[
  7!+(7^3-7^2-7+2)=73^2.
 \]
 Here the polynomial may vary with the parameters. We do not claim that every individual polynomial has a solution, or that the upper estimate is attained for every regime $H<d$. We do not address the higher-order cover part of [G, Question 5.3] or the singly exponential threshold in Question 5.2.
 
-\newpage
-\head{The upper bound}
-\sub{2\quad A radical estimate with the common factor retained}
+\section{A radical estimate with the common factor retained}
 Assume the usual abc inequality $C\le K_\epsilon\operatorname{rad}(ABC)^{1+\epsilon}$ for coprime positive $A+B=C$ and fixed $\epsilon>0$. Take $K_\epsilon\ge1$. The radical is the product of distinct prime factors. The only external hypothesis used here is this inequality. The recent manuscript [O] proposes an explicit choice of $K_\epsilon$.
 
 Write $F=n!$, $M=F+f(n)$ and $J=|f(n)|$. For $n\ge2$, Bertrand's postulate gives a prime in $(n/2,n]$ and hence a singleton in $F$, so $J\ne0$ for the values considered. A positive perfect $k$th power is $k$-full. If $M=0$ or $J\ge F$, simply use $F\le J\le2Hn^d$. Otherwise $0<M<2F$. Put $g=\gcd(F,M)=\gcd(F,J)$. Dividing the additive relation by $g$ gives a primitive triple whose largest term is at least $F/g$. Its radical is bounded by
@@ -52,14 +63,12 @@ Taking logarithms, the common factor contributes $-\epsilon\log g/(1+\epsilon)\l
 \]
 This also covers $J\ge F$ directly. Taking the absolute value in $J$ permits either sign of $f(n)$. The factor $J/g$ bounds the radical of the reduced difference, while the other two radicals are bounded using the unreduced integers. It provides a numerical test given any valid abc constant.
 
-\sub{3\quad Inverting the estimate}
+\section{Inverting the estimate}
 For $n<D$ the desired bound holds. Otherwise $D\ge(T-2)/\log T$ for large $T$, so $\log n\ge(1-o(1))\log T$. Divide (1) by $\log n$ and use $\log F\ge n(\log n-1)$. For fixed $\epsilon$ this gives
 $(a_\epsilon-o(1))n\le d+(1+o(1))L/\log T+o(1)$.
 Take the limit superior first and then let $\epsilon\downarrow0$. For fixed $d,H$ the same inequality bounds $n$.
 
-\newpage
-\head{Building the polynomial}
-\sub{4\quad Signed digits}
+\section{Signed digits}
 For $2\le n\le2H+1$ the sums $\sum_{i<d}a_i n^i$, $|a_i|\le H$, fill the integer interval $[-S_d,S_d]$, where $S_d=H(n^d-1)/(n-1)$. Start from $S_0=0$. In increasing the length by one, use $a_0+nq$ with $-S_d\le q\le S_d$. Consecutive intervals of radius $H$ leave no missing integers since their centres differ by $n$.
 
 For the exact square assertion take $n=2d+1$, $Z=n!+bn^d$ and the closest square $m^2$ to $Z$. Then $|m^2-Z|\le\sqrt Z$ by considering the two surrounding squares and using integrality. For $d\ge3$, arithmetic--geometric mean gives
@@ -68,7 +77,7 @@ For the exact square assertion take $n=2d+1$, $Z=n!+bn^d$ and the closest square
 \]
 Here $n!\le(d+1)^{2d+1}$ and $(d+1)/n\le4/7$. Both terms decrease from $d=3$. Thus the residual is an integer of absolute value at most $(n^d-1)/2=S_d$ for $H=d$. Append its digits below the prescribed leading term. For $d=1$ take $f=X$ and for $d=2$ take $f=bX^2-1$ for $b=1,2$.
 
-\sub{5\quad Matching the two parameters jointly}
+\section{Matching the two parameters jointly}
 Assume $H\ge d$, $d\ge1$. Put $n=\min(2H+1,\lfloor cD\rfloor)$. Since $L/\log T=o(H)$ and $c\le2$, we have $n=(c+o(1))D$. Choose any $1\le b\le H$ and set $Z=n!+bn^d$. With $r=1/c$, the next $k$th power at or above $Z$ is within $O_k(Z^r)$ by the binomial theorem. It suffices to show $Z^r=o(Hn^{d-1})$.
 
 For the factorial part use $nr\le D$ and arithmetic--geometric mean. Then
@@ -79,22 +88,20 @@ For the factorial part use $nr\le D$ and arithmetic--geometric mean. Then
 \]
 Indeed $(n+1)/2\le D+1/2\le T$. If $d\ge D/2$ the first power decays exponentially in $D$. Otherwise $T\ge L>(D/2)\log T$, so the second base tends to zero and its exponent exceeds $D/2$. For the shift part the quotient is at most $n/(Hn^d)^{1/k}=o(1)$, separating $d\ge2k$ from bounded $d$.
 
-\newpage
-\head{Checks and limits}
 The preceding bounds give the desired residual since $Z^r\le(n!)^r+(bn^d)^r$. Section 4 supplies the lower digits since $S_d\ge Hn^{d-1}$. For $d=0$, take $n=\lfloor cD\rfloor$ and choose the next $k$th power strictly above $n!$. Its difference is $O_k((n!)^r)=o(H)$ by the same arithmetic--geometric mean argument with $d=0$ and $nr\le D$, since now $(n+1)/(2T)\to0$. Use this positive difference as the constant polynomial.
 
-\sub{6\quad Interpretation and reproducibility}
+\section{Interpretation and reproducibility}
 For fixed degree and growing height the square bound is asymptotic to $2\log H/\log\log H$. On the diagonal $H=d$ it is asymptotic to $2d$. Both upper statements use abc. Both lower constructions are elementary. The method does not require a polynomial with a preassigned sign pattern or fixed lower coefficients.
 
 The Python program \texttt{construct.py} chooses numerical sample indices with decimal logarithms. All witnesses are then checked with integers, including the coefficient bound, exact degree, prescribed leading term and the final identity. Index selection in the experiment is not used to prove the asymptotic. The exact square construction chooses the nearer of the two surrounding squares. The asymptotic proof also bounds the error of this choice, since it bounds the distance to the upper power.
 
 The supplied tests cover all 5,050 leading terms in degrees 1 through 100 on the diagonal and 2,292 sample budgets for exponents 2 through 5. The separate program \texttt{audit.py} enumerates all lower coefficient vectors for 960 small parameter choices, including 407 where no witness exists at that particular index. Tests illustrate the construction and do not validate the analytic hypothesis.
 
-\sub{Sources}
+\section*{Sources}
 [G] Dave Goel, \href{https://hexagonmath.org/pdf/2612.02373v1}{\emph{Brocard's (1876) Problem Solved: Only Three Solutions Exist}}, preprint, December 2026. See Section 5, in particular the second part of Open Question 5.3.
 
 [O] OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{\emph{The abc conjecture}}, preprint, December 2026. The ordinary radical inequality suffices for this note. We do not use a particular rate for its dependence on $\epsilon$.
 
-\sub{Research status}
+\section*{Research status}
 This AI-assisted note has not been independently reviewed or formalized in Lean. No priority claim is made. The preprint result in [O] is treated as an assumption. The upper bound is uniform in $d,H$ for each fixed $k$, with no claim of an efficient numerical threshold.
 \end{document}

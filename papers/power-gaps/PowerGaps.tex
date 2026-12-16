@@ -1,19 +1,32 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.94in,headheight=15pt]{geometry}
-\usepackage{amsmath,amssymb,lmodern,xcolor,hyperref}
-\definecolor{ink}{HTML}{162F46}\definecolor{teal}{HTML}{006960}
-\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={Powerful triples with prescribed gaps}}
-\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
-\pagestyle{myheadings}\markboth{}{\textsf{\small POWERFUL PROGRESSIONS\qquad /\qquad WORKING NOTE\qquad 15 DEC 2026}}
-\newcommand{\head}[1]{{\Large\sffamily\bfseries\color{ink}#1\par}\smallskip}
-\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\hypersetup{pdftitle={Powerful triples with common difference a power of two or three}, pdfauthor={Timothy DeLise}}
 \newcommand{\D}{\partial}
 \newcommand{\LL}{\mathcal L}
 \newcommand{\res}{\operatorname{rad}}
-\begin{document}\color{ink}\raggedbottom
-\head{Powerful triples with gaps $2^a$ or $3^a$}
-{\sffamily\color{teal}Timothy DeLise \quad /\quad Conditional draft \quad /\quad 15 December 2026}
-\sub{1\quad A question about which primes may be ignored}
+
+\title{Powerful triples with common difference\\a power of two or three}
+\author{Timothy DeLise}
+\date{Research draft \enspace$\cdot$\enspace 15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider three powerful integers in arithmetic progression with common difference $p^a$, where $p\in\{2,3\}$ and $a\ge0$. Dividing by the gap gives a problem about consecutive elements of $\mathbb Z[1/p]$ that are powerful away from $p$. Under the stated comparison, local estimates and finite search assumptions, we exclude these progressions. The restriction to a single prime matters, as the progression $1728,1764,1800$ illustrates.
+\end{abstract}
+
+\section{A question about which primes may be ignored}
 A positive integer is powerful if every prime dividing it divides it at least twice. For $p=2$ or $3$, call $x\in\mathbb Z[1/p]_{>0}$ powerful away from $p$ if $v_\ell(x)\ne1$ for every prime $\ell\ne p$.
 
 \textbf{Proposed theorem.} Subject to the comparison, local estimates and finite computations specified below, for either $p$ there are no three consecutive positive elements $x-1,x,x+1$ of this kind. Equivalently, there are no three positive powerful integers in arithmetic progression with common difference $p^a$, $a\ge0$.
@@ -26,17 +39,15 @@ The choice of primes matters. Inverting both 2 and 3 permits
 \]
 Multiplication by 36 makes all three powerful, yielding $1728,1764,1800$. Thus a restriction to a single allowed prime has mathematical content.
 
-\sub{Reduction to a reduced denominator}
+\subsection*{Reduction to a reduced denominator}
 Write $x=m/d>1$ in lowest terms with $d=p^a$. If $d=1$, the conditional classification in [B] leaves centres $2,3,49$. Each triple contains a singleton 2 and a singleton 3 somewhere among its entries, so none qualifies for either single-prime exception.
 
 For $a\ge1$, none of $m-d,m,m+d$ is divisible by $p$. All three must therefore be powerful in the ordinary sense. For $p=2$ they are odd. For $p=3$ the centre must be even, since otherwise one of the two even endpoints is $2\bmod 4$. Hence $4\mid m$ and both endpoints are odd.
 
-\sub{Relation to existing work}
+\subsection*{Relation to existing work}
 Van Doorn [V] constructs infinitely many powerful progressions of gap $2\sqrt N+1$ starting at $N$. Erd\H{o}s \#938 asks about consecutiveness in the ordered sequence of powerful numbers. The proposed theorem restricts two families of gaps without any condition on intervening integers. It leaves that question unresolved.
 
-\newpage
-\head{Height comparison for a rational square}
-\sub{2\quad Nonrational marks}
+\section{Nonrational marks}
 Use the degree-24 map P of [H] at $y=m^2/d^2>1$, with $T=U^6$ and
 \[
  F(U)=d^2(T-1)(T-9)^3+64m^2 T^3,\quad
@@ -50,18 +61,16 @@ On $|T|=1$ write $T=e^{i\theta}$ and $c=\cos\theta$. We have
 \]
 For $T=1,-1$ the values of $y$ are $0,125/4$. Otherwise divide the imaginary part by $\sin\theta$ to get $4(27c-23)(27c+5)=0$. The corresponding real values are $125/27,-512/27$. None is a rational square greater than one. This verifies the nonrationality condition of [O, Theorem 3.3] for every mark.
 
-\sub{3\quad Normalization}
+\section{Normalization}
 Use the common charts, joint pivot bounds and measured simple points from [B], including its Appendix A. Set $L=4.52$, $a_0=1.50$, $b=3.90$, weights $.413,.307$, $R=1-1/L+1/a_0-1/b$, $\lambda=(1/a_0-1/b)/R$. Retain $s=1.248$, $\Phi<-.3155$ and the pair savings $B,J$ from [B, Section 3]. At primes outside 2 and 3 the numerator orders of $y$ are at least four when positive. Positive orders of $y-1$ are at least two. There are no good-prime poles.
 
 Sum the gains against $s v_\ell(m^2)$, which is zero at $p$. Equation (8.2) of [H] and the comparison in [B] give
 \[
  2(s-1)\log m\le\log64+E+24(\tfrac14\log3+\Phi)+b_2\log2+b_3\log3. \tag{1}
 \]
-The $b_\ell$ include subtraction of the order of the integer content $\gcd(d^2,64m^2)$ exactly once. Row content is accounted for separately as in [H]. The archimedean error $E$ is bounded on page 4. We assume the analytic comparison in the concrete realization of [O,H] and the joint estimates of [B] with this rational parameter. The Lean result in [B] addresses a different parameter.
+The $b_\ell$ include subtraction of the order of the integer content $\gcd(d^2,64m^2)$ exactly once. Row content is accounted for separately as in [H]. The archimedean error $E$ is bounded in Section 6. We assume the analytic comparison in the concrete realization of [O,H] and the joint estimates of [B] with this rational parameter. The Lean result in [B] addresses a different parameter.
 
-\newpage
-\head{The two possible denominator primes}
-\sub{4\quad Powers of two}
+\section{Powers of two}
 Here $3\nmid d$. At 3 either $v_3(m^2)\ge4$ or $v_3(y-1)\ge2$, since unit squares agree modulo 3 and both endpoints are powerful. Use $b_3=6.364$ by [B, Section 7]. Write $n=2a$ for the pole order at 2.
 
 For $n<6$ take $D=2$ by [H, Section 9.5]. For $n=6$, $T$ is an unramified unit and taking a sixth root costs at most one derivative unit. For $n>6$, put $U_*=U$ or $1/U$ so it is integral. The logarithmic estimate $v(\mathcal L(T))\ge-1$ from [H] gives
@@ -72,20 +81,18 @@ Thus in all cases an integral primitive chart permits $c=0,D=2$. For orders $12$
 
 When $n\ge42$ the nonzero orders of $T$ are $6-n$ or $(n-6)/3$ by the defining equation, so $v(U_*)\ge2$. The derivative is integral. Dropping all pair savings and subtracting the content gives $b_2=-6$ as an upper bound.
 
-\sub{5\quad Powers of three}
+\section{Powers of three}
 At 2, $v_2(y)=v_2(m^2)\ge4$ gives $b_2=2.442$ by [B]. At 3 put $n=2a$. The Newton polygon has one root of order $-n$ and three of order $2+n/3$. For the first put $W=1/T$. In $64y=-(1-W)(1-9W)^3/W$ the logarithmic coefficient of $W$ is a unit. Thus $v(\mathcal L(W))\ge-1$.
 
 For the other roots write $64y=-(1-T)9^3(1-T/9)^3/T^3$. The coefficient of $\mathcal L(T)$ is $-T/(1-T)-3(T/9)/(1-T/9)-3$. Its summand orders are $2+n/3,1+n/3,1$. All remaining terms have valuation at least $-1$ by [H, Section 2.1], since both additive factors are units and $v(\mathcal L(9))\ge-1$. Hence $v(\mathcal L(T))\ge-2$.
 
-\newpage
-\head{Closing the two ranges}
 For both groups $v(U_*)>0$. Use the chart subtracting 1 from the ratio in [H, (3.2)], with $c=1/2$. Taking sixth roots and applying that equation gives the following permissible losses for the 6 and 18 points respectively:
 \[
  D_-=\max(1/2,3/2-n/6),\quad D_+=\max(1/2,5/2-(2+n/3)/6).
 \]
 Thus $b_3\le(6D_-+18D_+)\lambda-J$. The coefficient of $\lambda$ is at most 44 for $n=2$, 40 for $n\ge4$, and 12 for $n\ge30$. The content is one.
 
-\sub{6\quad Archimedean bounds and contradiction}
+\section{Archimedean bounds and contradiction}
 Set $r=2000d^2/(64m^2)$. On the unit circle the Mahler measure is bounded above in logarithmic units by $\log(64m^2+2000d^2)$. For each root, $|T|^3\le r$ if $|T|\le1$ and $|T|^{-1}\le r$ otherwise. Thus [H, (8.2)] allows $E\le\log(2064/64)+12\log2$ always, and $E\le r+12r^{1/9}$ for $r\le1$.
 
 Assume $m\ge2^{52}$ for 2 or $m\ge2^{57}$ for 3. In a row labelled $t$ we use $r<t^{-9}$ at the largest exponent and smallest allowed centre. A dash uses the uniform bound. All upper endpoints below are rounded upwards by \texttt{check.py}.
@@ -101,11 +108,9 @@ p&a& b_2&b_3&t&\log_2 m\text{ below}\\\hline
 \]
 Each row contradicts its starting assumption. The bounds in the last column apply only within those contradiction arguments.
 
-\sub{7\quad Finite computation}
+\section{Finite computation}
 For each cutoff $M$, list all odd powerful endpoints through $2M$, omitting multiples of 3 for $p=3$. Their unique form is $b^3u^2$ with $b$ squarefree, by taking the primes of odd exponent into $b$. For each $p^a<M$ find all pairs at distance $2p^a$ with midpoint at most $M$ by merging two sorted lists. The centre is powerful precisely if its 2-order is not one and its odd part is in the list, since for 3 the centre is also a unit at 3.
 
-\newpage
-\head{Search records and scope}
 \[
 \begin{array}{c|r|r|r|r}
 p& \text{gap exponents}&\text{endpoints}&\text{pairs}&\text{triples}\\\hline
@@ -115,14 +120,16 @@ p& \text{gap exponents}&\text{endpoints}&\text{pairs}&\text{triples}\\\hline
 \]
 The finite ranges use $m\le M$ and require $d<m$. The file \texttt{pairs.txt} gives $(p,d,m)$ for every pair. For example $121,125$ are both powerful but their midpoint $123=3\cdot41$ fails. The check in \texttt{gap\_audit.cpp} regenerates the list using a squarefree sieve, then tests the midpoint by trial division. It shares the squarefree representation and the sorted-list idea with \texttt{powers.cpp}. The Python check verifies both endpoints and an explicit singleton divisor for every recorded midpoint.
 
-\sub{Scope and review priorities}
+\subsection*{Scope and review priorities}
 This is an AI-assisted working argument. No claim of priority, external review or Lean certification is made. The new inputs to inspect are the rational-square exclusion on the unit circle, the use of the content of $F$ in (1), and the pole estimates. In particular, the two-adic calculation for $D=2$ uses only the first upper reading for its improvement. The large-order branches use decay of the integral coordinate rather than a uniform loss independent of its valuation.
 
 The integer-centre reduction invokes [B]. Even independently of that classification and the height argument, the finite computations concern the reduced triples for positive exponents only. They do not bound the sizes of arbitrary unreduced triples by themselves. This distinction matters since scaling changes the gap and centre together.
 
-\sub{Sources}\raggedright
+\noindent\begin{minipage}{\linewidth}
+\section*{References}\raggedright\setlength{\parskip}{5pt}
 [O] OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex}{\emph{Absolute spectral height inequalities on the projective line}}, Sections 2--3, December 2026.\par
 [H] Kika Zen-U Hotta, \href{https://hexagonmath.org/pdf/2612.02415v1}{\emph{Beal's conjecture, Pillai's equation and the strong Fermat--Catalan conjecture}}, Sections 2, 3, 8 and 9, December 2026.\par
 [B] \href{https://github.com/jefferythewind/erdos-problems/blob/974dc55e233b1c7304a50b3bafc89c29390866fe/papers/short-blocks/Blocks17Reviewed.pdf}{\emph{Short blocks in Erd\H{o}s problem 137}}, conditional draft and appendix, December 2026.\par
 [V] Wouter van Doorn, \href{https://arxiv.org/abs/2605.06697}{\emph{Three-term arithmetic progressions of consecutive powerful numbers}}, 2026. See also \href{https://www.erdosproblems.com/938}{Erd\H{o}s problem 938}.
+\end{minipage}
 \end{document}

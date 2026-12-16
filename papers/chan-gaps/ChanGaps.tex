@@ -1,19 +1,32 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.94in,headheight=15pt]{geometry}
-\usepackage{amsmath,amssymb,lmodern,xcolor,hyperref}
-\definecolor{ink}{HTML}{162F46}\definecolor{teal}{HTML}{006960}
-\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={Gap exponents for powerful progressions}}
-\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
-\pagestyle{myheadings}\markboth{}{\textsf{\small POWERFUL PROGRESSIONS\qquad /\qquad WORKING NOTE\qquad 15 DEC 2026}}
-\newcommand{\head}[1]{{\Large\sffamily\bfseries\color{ink}#1\par}\smallskip}
-\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\hypersetup{pdftitle={Gap exponents for arithmetic progressions of powerful numbers}, pdfauthor={Timothy DeLise}}
 \newcommand{\D}{\partial}
 \newcommand{\LL}{\mathcal L}
 \newcommand{\res}{\operatorname{rad}}
-\setlength{\emergencystretch}{2em}\begin{document}\color{ink}\raggedbottom
-\head{Gap exponents for powerful progressions}
-{\sffamily\color{teal}Timothy DeLise \quad /\quad Research draft \quad /\quad 15 December 2026}
-\sub{1\quad Chan's question}
+
+\title{Gap exponents for arithmetic progressions\\of powerful numbers}
+\author{Timothy DeLise}
+\date{Research draft \enspace$\cdot$\enspace 15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For fixed $k\ge4$ we study how small the common difference of a $k$-term progression of powerful numbers can be relative to its first term. Assuming the $abc$ conjecture, we obtain the exponent $(2k-4)/(2k-3)$ in Chan's question. An unconditional construction attains this exponent with a logarithmic saving. The terms may share a common factor and need not be consecutive in the sequence of powerful numbers.
+\end{abstract}
+
+\section{Chan's question}
 Call a positive integer powerful if every prime dividing it occurs with exponent at least two. For each fixed $k\ge4$, consider progressions of powerful numbers
 \[
  N,\ N+d,\ \ldots,\ N+(k-1)d,\qquad N,d\in\mathbb Z_{>0}.
@@ -32,7 +45,7 @@ In particular the first three values are $4/5,6/7,8/9$. The upper bounds are unc
 \]
 Thus even under abc the exponent in a uniform lower bound needs some loss.
 
-\sub{2\quad Extending a pair}
+\section{Extending a pair}
 Let $u_j+v_j\sqrt8=(3+\sqrt8)^j$ for $j\ge1$. The norm is one, so $x=8v_j^2$ and $x+1=u_j^2$ are both powerful. Set
 \[
  T=\prod_{i=2}^{k-1}(x+i),\qquad d=T^2,\qquad N=xd.
@@ -44,9 +57,7 @@ The first two terms remain powerful on multiplication by a square. Each later te
 \]
 This already proves the upper bound. Section 5 refines the multiplier.
 
-\newpage
-\head{Why the common factor matters}
-\sub{3\quad The price of a prime occurring once}
+\section{The price of a prime occurring once}
 Suppose $d\le N$ and put $g=\gcd(N,d)$, $X=N/g$, $D=d/g$. Then $1\le D\le X$ and $\gcd(X,D)=1$. Write $P=\prod_{i=0}^{k-1}(X+iD)$ and let $\res$ denote the product of distinct prime divisors. We claim
 \[
  \boxed{\quad\res(P)^4\mid gP^2.\quad}
@@ -55,8 +66,12 @@ First, $g$ is powerful. For any prime dividing $g$, at least one of $X,X+D$ avoi
 
 Now let $p\mid P$. If $p^2\mid P$, then $p^4\mid P^2$. Otherwise the unique reduced term containing $p$ has valuation one. Its original term forces $p\mid g$, whence $p^2\mid g$ by the preceding paragraph. In either case $p^4\mid gP^2$. This also covers small primes dividing several reduced terms. No reduced term was assumed powerful.
 
-\sub{4\quad The lower bound}
-Under abc, Granville [G, Theorem 5] gives $\res(F(X,D))\gg_{F,\eta}\max(X,D)^{r-2-\eta}$ for a fixed integral homogeneous form of degree $r$ without repeated linear factors, coprime positive inputs and nonzero value. Apply it to
+\section{The lower bound}
+Under abc, Granville [G, Theorem 5] gives
+\[
+ \res(F(X,D))\gg_{F,\eta}\max(X,D)^{r-2-\eta}
+\]
+for a fixed integral homogeneous form of degree $r$ without repeated linear factors, coprime positive inputs and nonzero value. Apply it to
 \[
  F(U,V)=V\prod_{i=0}^{k-1}(U+iV).
 \]
@@ -71,9 +86,7 @@ Put $s=k/2-1-\eta>3/4$. Multiplying $X^s\ll_{k,\eta}Dg^{1/4}$ by $g^s$ gives
 \]
 Consequently $d\gg_{k,\eta}N^{s/(s+1/4)}$, also trivial for $d>N$. The exponent tends to $\alpha_k$ as $\eta\downarrow0$. For each $\theta<\alpha_k$ choose a fixed $\eta$ giving an exponent greater than $\theta$. Then $d\le C_\theta N^\theta$ bounds $N$ and hence $d$, proving the theorem.
 
-\newpage
-\head{A smaller multiplier and a cross-check}
-\sub{5\quad Saving a logarithmic factor}
+\section{Saving a logarithmic factor}
 We show that $5^t\mid x+2=u_j^2+1$ for some $1\le j=j_t\le6\cdot5^{t-1}$ at every $t\ge1$. Put $z=3+\sqrt8$. In $\mathbb Z[\sqrt8]$ we have
 \[
  z^6=19601+6930\sqrt8,\qquad
@@ -92,23 +105,21 @@ For $t\ge2$, replace $T$ in Section 2 by $T/5^t$, removing the divisor from $x+2
 \]
 which is powerful. All other entries retain their previous square or cube decompositions with the adjusted multiplier. Now $(d/N^{\alpha_k})^{2k-3}\ll_k5^{-2t}$, and $\log N\ll_k j_t\ll5^t$. This proves the refinement.
 
-\sub{6\quad Four terms directly from ordinary abc}
+\section{Four terms directly from ordinary abc}
 There is a second way to obtain the needed radical estimate for $k=4$. Use
 \[
  (X+D)^3(X+3D)-X(X+2D)^3=D^3(2X+3D).
 \]
 The gcd of the two products on the left divides three. Indeed the only cross pair with index difference greater than one is $X,X+3D$, each to exponent one, and their gcd divides three. Divide through by the common gcd. The largest term is at least $X^4/3$ and the radical of the triple is at most $5XD\res(P)$. Applying abc with exponent $1+\delta$ yields $X^{4/(1+\delta)-1}\ll_\delta D\res(P)$. Choose $\delta$ so that $4/(1+\delta)=4-\eta$ and continue as in Section 4.
 
-\newpage
-\head{Consequences and limits}
-\sub{7\quad Near the optimal exponent}
+\section{Near the optimal exponent}
 Assume abc. If $d=N^{\alpha_k+o(1)}$ along an unbounded sequence, then
 \[
  g=N^{\alpha_k+o(1)},\qquad D=N^{o(1)}.
 \]
 Indeed Section 4 gives $\liminf\log g/\log N\ge(s-\alpha_k)/(s-3/4)$ for each sufficiently small fixed $\eta$. Letting $\eta$ decrease to zero yields $\alpha_k$, while $g\le d$ supplies the upper bound. Independently, a primitive four-term progression has $d\gg_\eta N^{1-\eta}$ for each $\eta>0$, directly from Section 4 with $g=1$.
 
-\sub{8\quad Consecutive powerful numbers}
+\section{Consecutive powerful numbers}
 If the first two entries are consecutive among powerful numbers, then
 \[
  N+d\le(\lfloor\sqrt N\rfloor+1)^2,\qquad d\le2\sqrt N+1.
@@ -117,9 +128,7 @@ For $k\ge4$, the conditional lower bound now implies finiteness, even if only th
 
 For $k=3$ the sign of $s-3/4$ reverses. Using $g\ge1$ gives only $d\gg_\eta N^{1/2-\eta}$, consistent with Chan's Theorem 7. The argument leaves Erd\H{o}s \#938 open.
 
-\newpage
-\head{What a long sequence of triples would require}
-\sub{9\quad A constraint on the primes in the gap}
+\section{A constraint on the primes in the gap}
 For a triple as in Erd\H{o}s \#938, let $m=N+d$ be its centre, $M=m/g=X+D$, and $P=(M-D)M(M+D)$. For this section only, $k=3$. The proof of Section 3 requires only two terms to control $g$, so its divisibility still holds. Write
 \[
  Q=\frac{M^2}{\res(DP)}.
@@ -138,9 +147,10 @@ Apply abc to $(M-D)(M+D)+D^2=M^2$. The summands are coprime since $\gcd(M,D)=1$.
 \]
 For the last assertion use $\sqrt m\le Qg^{3/4}\res(D)$ and $\res(D)\le\res(d)\le d<2\sqrt m$. In particular, abc gives finiteness if the gap is powerful, or more generally if $\res(d)\le d^{1-\delta}$ for fixed $\delta>0$. It also gives finiteness for any fixed finite set of allowed gap primes. This argument supplies no numerical cutoff and permits prime gaps.
 
-\sub{Verification and attribution}
+\section*{Verification and attribution}
 The Lean file \texttt{Chan.lean} checks the common scale, radical divisibility extension of a powerful pair, both polynomial identities and coprimality in Section 9. The checks test the lifting step and the boxed inequality in Section 9 on 389 distinct triples from the companion datasets. The limiting arguments, use of abc and literature assessment remain subject to independent review. This AI-assisted working draft makes no priority claim.
 
+\section*{References}
 For the consecutive problem see \href{https://www.erdosproblems.com/938}{Erd\H{o}s \#938} and Wouter van Doorn, \href{https://arxiv.org/abs/2605.06697}{\emph{Three-term arithmetic progressions of consecutive powerful numbers}}.
 
 [C] Tsz Ho Chan, \href{https://cs.uwaterloo.ca/journals/JIS/VOL26/Chan/chan33.pdf}{\emph{Arithmetic Progressions Among Powerful Numbers}}, Journal of Integer Sequences 26 (2023), Article 23.1.1. See Question 6 and the discussion following Theorem 8.
